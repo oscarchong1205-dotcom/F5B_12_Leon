@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>final</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-HK" data-theme="">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>Leon Huang · 作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-dark: #0b1a33;
+      --primary-main: #1a4b8c;
+      --primary-light: #3b82f6;
+      --accent-blue: #60a5fa;
+      --accent-teal: #0ea5e9;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --bg-page: #f0f4fa;
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-hover: rgba(255, 255, 255, 0.92);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-light: #64748b;
+      --border-line: rgba(226, 232, 240, 0.6);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.10);
+      --shadow-xl: 0 28px 56px rgba(15, 23, 42, 0.14);
+      --hero-gradient: radial-gradient(ellipse at 70% 20%, #1e3a8a, #0b1a33);
+      --hero-text: #ffffff;
+      --hero-sub: #d1dff5;
+      --tag-bg: #f1f5f9;
+      --modal-bg: rgba(255, 255, 255, 0.94);
+      --scrollbar-track: #e2e8f0;
+      --scrollbar-thumb: #94a3b8;
+      --radius-sm: 16px;
+      --radius-md: 24px;
+      --radius-lg: 32px;
+      --radius-xl: 40px;
+      --radius-full: 9999px;
+      --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-fast: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-height: 76px;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.78);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-light: #94a3b8;
+      --border-line: rgba(71, 85, 105, 0.55);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 28px 56px rgba(0, 0, 0, 0.6);
+      --hero-gradient: radial-gradient(ellipse at 70% 20%, #1e293b, #020617);
+      --hero-text: #f1f5f9;
+      --hero-sub: #94a3b8;
+      --tag-bg: #1e293b;
+      --modal-bg: rgba(30, 41, 59, 0.94);
+      --scrollbar-track: #1e293b;
+      --scrollbar-thumb: #475569;
+      --accent-glow: rgba(59, 130, 246, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background 0.5s ease, color 0.5s ease;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: -20%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+      transition: opacity 0.8s, background 0.5s;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -20%;
+      right: -10%;
+      width: 70%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      z-index: 1001;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent-teal));
+      width: 0%;
+      transition: width 0.08s linear;
+      border-radius: 0 2px 2px 0;
+      pointer-events: none;
+    }
+
+    .nav-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--bg-card);
+      backdrop-filter: blur(24px) saturate(1.8);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8);
+      border-bottom: 1px solid var(--border-line);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .nav-header.scrolled {
+      box-shadow: var(--shadow-md);
+      border-bottom-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--nav-height);
+      gap: 0.6rem;
+    }
+
+    .nav-logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: transform 0.3s;
+      cursor: default;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.04);
+    }
+
+    .nav-logo span {
+      background: linear-gradient(135deg, var(--primary-light), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.7rem;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2.5px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--primary-light), var(--accent-teal));
+      border-radius: 4px;
+      transition: var(--transition-fast);
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      color: var(--text-main);
+      background: var(--tag-bg);
+    }
+
+    .nav-item.active::after,
+    .nav-item:hover::after {
+      width: 60%;
+    }
+
+    .ctrl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition-fast);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--primary-light);
+      transform: scale(1.08);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-btn {
+      padding: 0 1.1rem;
+      width: auto;
+      font-size: 0.78rem;
+      font-weight: 600;
+      gap: 4px;
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: var(--transition-fast);
+      z-index: 1002;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-main);
+      border-radius: 2px;
+      transition: var(--transition-fast);
+    }
+
+    .hamburger-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .mobile-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition-fast);
+    }
+
+    .mobile-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      max-width: 80vw;
+      height: 100vh;
+      background: var(--bg-card);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      z-index: 1001;
+      padding: 5rem 1.8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid var(--border-line);
+      box-shadow: var(--shadow-xl);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.active {
+      right: 0;
+    }
+
+    .mobile-drawer .nav-item {
+      font-size: 1rem;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      width: 100%;
+      border-radius: var(--radius-sm);
+    }
+
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.8rem 2.4rem 1rem;
+    }
+
+    .page-block {
+      display: none;
+      animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-block.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-banner-full {
+      width: 100%;
+      background: var(--hero-gradient);
+      border-radius: var(--radius-xl);
+      margin-bottom: 3.5rem;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      transition: transform 0.4s;
+    }
+
+    .hero-banner-full:hover {
+      transform: scale(1.003);
+    }
+
+    .hero-overlay {
+      display: flex;
+      align-items: center;
+      padding: 4rem 5rem;
+      color: var(--hero-text);
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrapper {
+      width: 170px;
+      height: 170px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
+      transition: var(--transition);
+    }
+
+    .avatar-wrapper:hover {
+      transform: scale(1.04) rotate(2deg);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #b7d5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      color: var(--hero-sub);
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-bio {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 540px;
+      line-height: 1.8;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1rem 1.6rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent-blue);
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.7rem 1.8rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+    }
+
+    .contact-item a {
+      color: var(--accent-blue);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dotted transparent;
+      transition: var(--transition-fast);
+    }
+
+    .contact-item a:hover {
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 2.8rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-line);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.04s;
+    }
+
+    .card-box:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      background: var(--bg-card-hover);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      line-height: 1.7;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-item {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1rem;
+      text-align: center;
+      border: 1px solid var(--border-line);
+      transition: var(--transition);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .stat-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .timeline-container {
+      border-left: 2px solid var(--border-line);
+      padding-left: 2.4rem;
+      margin-left: 0.8rem;
+    }
+
+    .timeline-year-group {
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-year {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .timeline-year::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent-teal));
+      border-radius: var(--radius-full);
+      position: absolute;
+      left: -2.9rem;
+      top: 2px;
+      border: 3px solid var(--bg-page);
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.12);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.4rem;
+      padding: 1.3rem 1.7rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .timeline-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-md);
+      transform: translateX(8px);
+    }
+
+    .timeline-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .item-sub {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+    }
+
+    .award-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-gold {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .tag-silver {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tag-bronze {
+      background: #ffedd5;
+      color: #b45309;
+    }
+
+    .tag-blue {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tag-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    [data-theme="dark"] .tag-gold {
+      background: #78350f;
+      color: #fbbf24;
+    }
+
+    [data-theme="dark"] .tag-silver {
+      background: #374151;
+      color: #94a3b8;
+    }
+
+    [data-theme="dark"] .tag-bronze {
+      background: #78350f;
+      color: #fb923c;
+    }
+
+    [data-theme="dark"] .tag-blue {
+      background: #1e3a5f;
+      color: #60a5fa;
+    }
+
+    [data-theme="dark"] .tag-green {
+      background: #064e3b;
+      color: #34d399;
+    }
+
+    .skill-tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tag {
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      background: var(--tag-bg);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary-light);
+      color: white;
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .skill-bar-group {
+      margin-bottom: 1rem;
+    }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: var(--text-sub);
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: var(--tag-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent-teal));
+      border-radius: 4px;
+      width: 0%;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-fill.animated {
+      width: var(--w);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .photo-card {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--tag-bg);
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-line);
+      transition: var(--transition);
+    }
+
+    .photo-card:hover {
+      transform: scale(1.04);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+      z-index: 2;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.1);
+      filter: brightness(0.75);
+    }
+
+    .photo-label {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 26, 51, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem;
+      color: white;
+      text-align: center;
+      opacity: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition-fast);
+      border-radius: var(--radius-md);
+      pointer-events: none;
+    }
+
+    .photo-card:hover .photo-label {
+      opacity: 1;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border-line);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary-light);
+    }
+
+    .project-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover .project-icon {
+      transform: scale(1.15);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      background: var(--tag-bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 26, 51, 0.55);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1005;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--modal-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--border-line);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-image {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-image img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+      cursor: zoom-in;
+    }
+
+    .modal-image img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .modal-info {
+      padding: 2.4rem;
+    }
+
+    .modal-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-info .meta {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-info .desc {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-info .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-info .tags span {
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      background: var(--tag-bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .modal-info .action-link {
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border-radius: var(--radius-full);
+      background: var(--primary-main);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .modal-info .action-link:hover {
+      background: var(--primary-light);
+      transform: scale(1.04);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      border: 1px solid var(--border-line);
+      transition: var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-card-hover);
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1010;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-full);
+      padding: 0.7rem 1.6rem;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.5s forwards, toastOut 0.4s 2.2s forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastOut {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.85);
+      }
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      z-index: 998;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-6px);
+    }
+
+    .footer-page {
+      margin-top: 4.5rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 1px solid var(--border-line);
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-overlay {
+        padding: 3rem 2.5rem;
+        gap: 2.5rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.6rem;
+      }
+    }
+
+    @media (max-width: 850px) {
+
+      .grid-2,
+      .grid-3,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .hero-overlay {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        gap: 1.8rem;
+      }
+
+      .hero-bio {
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .contact-group {
+        justify-content: center;
+        border-radius: var(--radius-md);
+        gap: 1rem;
+      }
+
+      .avatar-wrapper {
+        width: 130px;
+        height: 130px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .card-box {
+        padding: 1.8rem;
+      }
+
+      .timeline-container {
+        padding-left: 1.6rem;
+        margin-left: 0.3rem;
+      }
+
+      .timeline-year::before {
+        left: -2.1rem;
+        width: 14px;
+        height: 14px;
+      }
+
+      .modal-content {
+        max-width: 95vw;
+        border-radius: var(--radius-md);
+      }
+
+      .modal-info {
+        padding: 1.5rem;
+      }
+
+      .back-to-top {
+        bottom: 1.5rem;
+        right: 1.2rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container {
+        padding: 0 1rem;
+        height: auto;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+      }
+
+      .nav-logo {
+        font-size: 1.3rem;
+      }
+
+      .hero-overlay {
+        padding: 2rem 1.2rem;
+      }
+
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.95rem;
+      }
+
+      .hero-bio {
+        font-size: 0.85rem;
+        padding: 0.8rem 1rem;
+      }
+
+      .contact-group {
+        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+        gap: 0.6rem;
+      }
+
+      .main-wrap {
+        padding: 1.5rem 1rem 0.5rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .stats-grid {
+        gap: 0.7rem;
+      }
+
+      .stat-item {
+        padding: 1.2rem 0.6rem;
+      }
+
+      .card-box {
+        padding: 1.4rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+      }
+
+      .modal-close {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+        top: 0.5rem;
+        right: 0.5rem;
+      }
+
+      .lang-btn {
+        padding: 0 0.7rem;
+        font-size: 0.7rem;
+      }
+
+      .ctrl-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+      }
+
+      .hamburger-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .skill-bar-label {
+        font-size: 0.75rem;
+      }
+
+      .skill-tag {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.8rem;
+      }
+
+      .hero-bio {
+        font-size: 0.75rem;
+      }
+
+      .stat-number {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="progress-bar"></div>
+  <header class="nav-header" id="navHeader">
+    <div class="nav-container">
+      <div class="nav-logo">Leon<span>Huang</span></div>
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-page="page-home" data-key="nav_home">首頁</button>
+        <button class="nav-item" data-page="page-timeline" data-key="nav_achievements">成就</button>
+        <button class="nav-item" data-page="page-gallery" data-key="nav_gallery">圖庫</button>
+        <button class="nav-item" data-page="page-project" data-key="nav_project">我的項目</button>
+        <button class="nav-item" data-page="page-exchange" data-key="nav_exchange">交流</button>
+        <button class="nav-item" data-page="page-cert" data-key="nav_skills">技能</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="ctrl-btn lang-btn" id="langToggle"><span id="langLabel">🇭🇰 繁中</span></button>
+        <button class="ctrl-btn" id="themeToggle">🌙</button>
+        <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="nav-item active" data-page="page-home" data-key="nav_home">首頁</button>
+    <button class="nav-item" data-page="page-timeline" data-key="nav_achievements">成就</button>
+    <button class="nav-item" data-page="page-gallery" data-key="nav_gallery">圖庫</button>
+    <button class="nav-item" data-page="page-project" data-key="nav_project">我的項目</button>
+    <button class="nav-item" data-page="page-exchange" data-key="nav_exchange">交流</button>
+    <button class="nav-item" data-page="page-cert" data-key="nav_skills">技能</button>
+  </div>
+  <main class="main-wrap">
+    <section id="page-home" class="page-block show">
+      <div class="hero-banner-full" id="heroBanner">
+        <div class="hero-overlay">
+          <div class="avatar-wrapper"><img src="https://i.postimg.cc/2qR4M8cZ/93019e1db1ca6f104a00dce3d84bf76c.jpg" alt="Leon Huang" loading="eager" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22><rect fill=%22%233b82f6%22 width=%22170%22 height=%22170%22 rx=%2285%22/><text fill=%22white%22 x=%2285%22 y=%2295%22 text-anchor=%22middle%22 font-size=%2250%22>LH</text></svg>'"></div>
+          <div class="hero-text">
+            <h1>Leon 黃子鴻</h1>
+            <p class="hero-subtitle" data-key="hero_subtitle">學生風紀 · 手球隊隊員 · 聖若瑟教區中學 (第五校)</p>
+            <div class="hero-bio" data-key="hero_bio">👋 關於我<br>我是一名高中生，目前在聖若瑟教區中學就讀。我擔任學生風紀，協助維持校園秩序。我對語言學習和體育活動有興趣，曾參與職業英語比賽和外交知識競賽，也加入了學校手球隊。我喜歡嘗試不同事物，並從中學習成長。</div>
+            <div class="contact-group">
+              <span class="contact-item">📧 <strong>Email</strong> <a href="mailto:huangleon415@gmail.com">huangleon415@gmail.com</a></span>
+              <span class="contact-item">📞 <strong>Phone</strong> (+853) 63875835</span>
+              <span class="contact-item">📷 <strong>IG</strong> <a href="https://instagram.com/huangchihong_" target="_blank" rel="noopener">@huangchihong_</a></span>
+              <span class="contact-item">💬 <strong>微信</strong> tokunoel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="3" data-suffix="+">0+</div>
+          <div class="stat-label" data-key="stat_honor">榮譽學生年數</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="5" data-suffix="">0</div>
+          <div class="stat-label" data-key="stat_cert">國際認證</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="20" data-suffix="+">0+</div>
+          <div class="stat-label" data-key="stat_volunteer">志願時數</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="3" data-suffix="">0</div>
+          <div class="stat-label" data-key="stat_lang">掌握語言</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card-box">
+          <h2 class="card-title" data-key="edu_title">📚 教育</h2>
+          <div style="display:flex;gap:16px;padding:0.8rem 0;border-bottom:1px solid var(--border-line);">
+            <span style="color:var(--primary-light);font-size:1.3rem;">◆</span>
+            <div>
+              <div style="font-weight:700;font-size:1.05rem;">聖若瑟教區中學 (第五校)</div>
+              <div style="color:var(--text-sub);" data-key="edu_track">高中文憑課程</div>
+              <div style="color:var(--text-light);font-size:0.9rem;" data-key="edu_date">預計畢業: 2027年7月</div>
+            </div>
+          </div>
+          <div style="margin-top:1.2rem;background:var(--tag-bg);padding:0.8rem 1.2rem;border-radius:var(--radius-md);"><span style="font-weight:500;" data-key="edu_honor">🏅 榮譽學生 · 3年</span></div>
+          <div style="margin-top:0.8rem;font-size:0.9rem;color:var(--text-light);" data-key="edu_subjects">📖 核心科目: 英語、普通話、數學、科學</div>
+        </div>
+        <div class="card-box">
+          <h2 class="card-title" data-key="lead_title">👔 領導力與經歷</h2>
+          <div style="display:flex;gap:16px;padding:0.8rem 0;border-bottom:1px solid var(--border-line);"><span style="color:var(--primary-light);font-size:1.3rem;">◆</span>
+            <div>
+              <div style="font-weight:700;" data-key="lead_prefect">學生風紀</div>
+              <div style="color:var(--text-sub);" data-key="lead_prefect_desc">協助維護學校秩序與學生紀律</div>
+              <div style="color:var(--text-light);font-size:0.85rem;" data-key="lead_prefect_date">2023年9月 – 至今</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;padding:0.8rem 0;border-bottom:1px solid var(--border-line);"><span style="color:var(--primary-light);font-size:1.3rem;">◆</span>
+            <div>
+              <div style="font-weight:700;" data-key="lead_volunteer">堂區嘉年華志願者</div>
+              <div style="color:var(--text-sub);" data-key="lead_volunteer_desc">花地瑪聖母堂 · 光榮之主會攤位</div>
+              <div style="color:var(--text-light);font-size:0.85rem;" data-key="lead_volunteer_date">2024年11月 · 6小時</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;padding:0.8rem 0;"><span style="color:var(--primary-light);font-size:1.3rem;">◆</span>
+            <div>
+              <div style="font-weight:700;" data-key="lead_handball">手球隊隊員</div>
+              <div style="color:var(--text-sub);" data-key="lead_handball_desc">參與學校手球隊訓練與比賽</div>
+              <div style="color:var(--text-light);font-size:0.85rem;" data-key="lead_handball_date">2022年 – 至今</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-box">
+        <h2 class="card-title" data-key="univ_title">🎯 大學目標與四年展望</h2>
+        <p class="card-desc" data-key="univ_desc">我希望入讀 <strong>澳門大學 工商管理學院</strong>，主修商業分析或市場學。未來四年，我將專注於學術基礎、參與商業案例競賽，並透過實習累積實務經驗。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1.2rem;background:var(--tag-bg);padding:1.2rem 1.8rem;border-radius:var(--radius-md);">
+          <span style="font-weight:600;" data-key="plan_label">📌 四年藍圖：</span>
+          <span data-key="plan_year1">📘 Year 1: 打好基礎 · 適應大學</span>
+          <span data-key="plan_year2">📈 Year 2: 主修確認 · 參與競賽</span>
+          <span data-key="plan_year3">🌍 Year 3: 海外交換 · 實習</span>
+          <span data-key="plan_year4">🚀 Year 4: 畢業專案 · 職涯接軌</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-timeline" class="page-block">
+      <div class="card-box">
+        <h2 class="card-title" data-key="timeline_title">🏆 榮譽與獎項時間線</h2>
+        <p class="card-desc" data-key="timeline_desc">點擊下方任何高亮模塊查看證書圖片。</p>
+        <div class="timeline-container">
+          <div class="timeline-year-group">
+            <div class="timeline-year">2026</div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/ZWrmPV1m/wei-xin-tu-pian-20260624234404-160-135.jpg" data-title="MOS: PowerPoint Associate" data-desc="獲得 Microsoft 365 環境下的進階 PowerPoint 行業認證。">
+              <div class="timeline-title">MOS PowerPoint Associate <span class="award-tag tag-green">Certified</span></div>
+              <div class="item-sub">Microsoft 365 Apps</div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2026年6月17日</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/ZWrmPVXc/wei-xin-tu-pian-20260624234215-152-135.jpg" data-title="第七屆澳門職業英語比賽 - 銅獎" data-desc="學生組別 '聖五英隊' 獲得銅獎，由澳門生產力暨科技轉移中心舉辦。">
+              <div class="timeline-title">第七屆澳門職業英語比賽 <span class="award-tag tag-bronze">銅獎</span></div>
+              <div class="item-sub">學生組別團隊 — CPTTM</div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2026年6月5日</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/NK1t8pZx/wei-xin-tu-pian-20260624234214-151-135.jpg" data-title="第七屆澳門職業英語比賽 - 入圍獎" data-desc="'聖五英隊' 獲得官方學生組別入圍資格。">
+              <div class="timeline-title">職業英語入圍獎 <span class="award-tag tag-blue">入圍</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2026年6月5日</div>
+            </div>
+          </div>
+          <div class="timeline-year-group">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/QFpDg0vP/wei-xin-tu-pian-20260624234219-157-135.jpg" data-title="第十六屆澳門青少年外交知識競賽" data-desc="一等獎。由澳門特區政府教育及青年發展局與外交部駐澳特派員公署合辦。">
+              <div class="timeline-title">第十六屆澳門外交知識競賽 <span class="award-tag tag-gold">一等獎</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2025年12月</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/TKrxjCBH/wei-xin-tu-pian-20260624234218-156-135.jpg" data-title="ROBOFEST x MRC 澳門選拔賽" data-desc="獲得技術支援與賽事執行的感謝狀。">
+              <div class="timeline-title">ROBOFEST x MRC <span class="award-tag tag-blue">志願者感謝狀</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2025年12月</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/dh8FR4gj/wei-xin-tu-pian-20260624234216-153-135.jpg" data-title="復旦大學經濟學暑期研討會" data-desc="小組答辯獲 Grade A：『中阿水污染比較研究』。">
+              <div class="timeline-title">復旦大學研究 <span class="award-tag tag-gold">Grade A</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2025年7月</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/TKrxjCBz/wei-xin-tu-pian-20260624234220-159-135.jpg" data-title="中國海洋大學研究計劃" data-desc="完成『深藍之旅：海洋生物』專業課程。">
+              <div class="timeline-title">中國海洋大學海洋課程 <span class="award-tag tag-blue">認證學者</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2025年3月</div>
+            </div>
+            <div class="timeline-item" data-photo="" style="cursor:default;opacity:0.85;" data-no-lightbox="true">
+              <div class="timeline-title">第二十七屆學界手球錦標賽 <span class="award-tag tag-silver">亞軍</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2024/2025 學年 · 男子B組</div>
+            </div>
+            <div class="timeline-item" data-photo="https://i.postimg.cc/jLVSZPD1/wei-xin-tu-pian-20260627000914-167-135.jpg" data-title="手球比賽獲獎" data-desc="學界手球比賽獲獎。">
+              <div class="timeline-title" data-key="timeline_handball_award_title">手球比賽獲獎 <span class="award-tag tag-blue">獲獎</span></div>
+              <div class="item-sub" data-key="timeline_handball_award_desc">學界手球比賽獲獎</div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2025年</div>
+            </div>
+          </div>
+          <div class="timeline-year-group">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-item" data-photo="" style="cursor:default;opacity:0.85;" data-no-lightbox="true">
+              <div class="timeline-title">第二十六屆學界手球錦標賽 <span class="award-tag tag-bronze">季軍</span></div>
+              <div style="font-size:0.85rem;color:var(--text-light);">2023/2024 學年 · 男子B組</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-gallery" class="page-block">
+      <div class="card-box">
+        <h2 class="card-title" data-key="gallery_title">📷 認證作品圖庫</h2>
+        <p class="card-desc" data-key="gallery_desc">懸停查看標籤，點擊打開大圖預覽。</p>
+        <div class="gallery-grid">
+          <div class="photo-card" data-photo="https://i.postimg.cc/ZWrmPV1m/wei-xin-tu-pian-20260624234404-160-135.jpg" data-title="MOS: PowerPoint Associate 證書"><img src="https://i.postimg.cc/ZWrmPV1m/wei-xin-tu-pian-20260624234404-160-135.jpg" alt="MOS PowerPoint" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">MOS: PowerPoint Associate</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/ZWrmPVXc/wei-xin-tu-pian-20260624234215-152-135.jpg" data-title="職業英語銅獎"><img src="https://i.postimg.cc/ZWrmPVXc/wei-xin-tu-pian-20260624234215-152-135.jpg" alt="English Bronze" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">第七屆職業英語銅獎</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/NK1t8pZx/wei-xin-tu-pian-20260624234214-151-135.jpg" data-title="職業英語入圍獎"><img src="https://i.postimg.cc/NK1t8pZx/wei-xin-tu-pian-20260624234214-151-135.jpg" alt="Shortlist" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">職業英語入圍獎</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/QFpDg0vP/wei-xin-tu-pian-20260624234219-157-135.jpg" data-title="外交知識競賽一等獎"><img src="https://i.postimg.cc/QFpDg0vP/wei-xin-tu-pian-20260624234219-157-135.jpg" alt="Diplomacy" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">第十六屆外交知識競賽一等獎</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/TKrxjCBH/wei-xin-tu-pian-20260624234218-156-135.jpg" data-title="ROBOFEST 感謝狀"><img src="https://i.postimg.cc/TKrxjCBH/wei-xin-tu-pian-20260624234218-156-135.jpg" alt="Robofest" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">ROBOFEST x MRC 志願者</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/dh8FR4gj/wei-xin-tu-pian-20260624234216-153-135.jpg" data-title="復旦大學 Grade A 論文"><img src="https://i.postimg.cc/dh8FR4gj/wei-xin-tu-pian-20260624234216-153-135.jpg" alt="Fudan A" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">復旦大學研究 Grade A</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/214Yd2gT/wei-xin-tu-pian-20260624234217-155-135.jpg" data-title="復旦大學夏令營"><img src="https://i.postimg.cc/214Yd2gT/wei-xin-tu-pian-20260624234217-155-135.jpg" alt="Fudan Camp" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">復旦大學經濟與金融夏令營</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/v4Wy73Ck/wei-xin-tu-pian-20260624234219-158-135.jpg" data-title="MOS Excel Associate"><img src="https://i.postimg.cc/v4Wy73Ck/wei-xin-tu-pian-20260624234219-158-135.jpg" alt="MOS Excel" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">MOS: Excel Associate</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/TKrxjCBz/wei-xin-tu-pian-20260624234220-159-135.jpg" data-title="中國海洋大學證書"><img src="https://i.postimg.cc/TKrxjCBz/wei-xin-tu-pian-20260624234220-159-135.jpg" alt="Ocean Univ" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">中國海洋大學海洋課程</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/nX8ZQ6S1/s.jpg" data-title="GAPSK 普通話 Grade B"><img src="https://i.postimg.cc/nX8ZQ6S1/s.jpg" alt="GAPSK" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label">GAPSK 普通話 · Grade B</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-project" class="page-block">
+      <div class="card-box">
+        <h2 class="card-title" data-key="project_title">🚀 我的項目</h2>
+        <p class="card-desc" data-key="project_desc">點擊項目卡片查看完整詳情。</p>
+        <div class="grid-3" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section id="page-exchange" class="page-block">
+      <div class="card-box">
+        <h2 class="card-title" data-key="exchange_title">🤝 交流與活動</h2>
+        <p class="card-desc" data-key="exchange_desc">記錄我在不同城市與學校的交流經歷，包括手球友誼賽與學術研討。</p>
+        <div class="gallery-grid">
+          <div class="photo-card" data-photo="https://i.postimg.cc/hfFtpTX6/wei-xin-tu-pian-20260627000915-168-135.jpg" data-title="復旦大學夏令營 2025"><img src="https://i.postimg.cc/hfFtpTX6/wei-xin-tu-pian-20260627000915-168-135.jpg" alt="復旦夏令營" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label" data-key="exchange_fudan">復旦大學經濟與金融夏令營</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/w3RBX0jr/wei-xin-tu-pian-20260627000904-163-135.jpg" data-title="雲南山與城交流"><img src="https://i.postimg.cc/w3RBX0jr/wei-xin-tu-pian-20260627000904-163-135.jpg" alt="雲南山與城" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label" data-key="exchange_yunnan">雲南 · 山與城文化體驗</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/56c2nLXR/wei-xin-tu-pian-20260627000912-165-135.jpg" data-title="青島山與城交流"><img src="https://i.postimg.cc/56c2nLXR/wei-xin-tu-pian-20260627000912-165-135.jpg" alt="青島山與城" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label" data-key="exchange_qingdao">青島 · 山與城學術交流</div>
+          </div>
+          <div class="photo-card" data-photo="https://i.postimg.cc/1fx3Jw8T/wei-xin-tu-pian-20260627000913-166-135.jpg" data-title="中山手球交流"><img src="https://i.postimg.cc/1fx3Jw8T/wei-xin-tu-pian-20260627000913-166-135.jpg" alt="中山手球" loading="lazy" onerror="this.style.opacity='0.3';this.nextElementSibling.style.opacity='1';">
+            <div class="photo-label" data-key="exchange_zhongshan">中山 · 手球友誼賽</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-cert" class="page-block">
+      <div class="grid-2">
+        <div class="card-box" id="skillCard">
+          <h2 class="card-title" data-key="skills_title">⚙️ 技能與能力</h2>
+          <div style="margin-bottom:1.8rem;">
+            <h4 style="font-size:0.95rem;color:var(--text-light);margin-bottom:0.6rem;" data-key="skills_lang">語言能力</h4>
+            <div class="skill-tag-wrap"><span class="skill-tag" data-key="skill_en">職業英語 (獲獎)</span><span class="skill-tag" data-key="skill_mandarin">普通話 (流利 · GAPSK Grade B)</span><span class="skill-tag" data-key="skill_cantonese">粵語 (母語)</span></div>
+          </div>
+          <div style="margin-bottom:1.8rem;">
+            <h4 style="font-size:0.95rem;color:var(--text-light);margin-bottom:0.6rem;" data-key="skills_tech">技術與體育</h4>
+            <div class="skill-tag-wrap"><span class="skill-tag" data-key="skill_ppt">Microsoft PowerPoint (Associate)</span><span class="skill-tag" data-key="skill_excel">Microsoft Excel (Associate)</span><span class="skill-tag" data-key="skill_adobe">Adobe 創意工具</span><span class="skill-tag" data-key="skill_team">團隊運營</span><span class="skill-tag" data-key="skill_handball">手球</span><span class="skill-tag" data-key="skill_video">影片拍攝與剪輯</span></div>
+          </div>
+          <div>
+            <h4 style="font-size:0.95rem;color:var(--text-light);margin-bottom:0.6rem;" data-key="skills_soft">軟技能</h4>
+            <div class="skill-tag-wrap"><span class="skill-tag" data-key="skill_lead">領導力</span><span class="skill-tag" data-key="skill_speak">公開演講</span><span class="skill-tag" data-key="skill_plan">活動策劃</span><span class="skill-tag" data-key="skill_teamwork">團隊協作</span></div>
+          </div>
+        </div>
+        <div class="card-box">
+          <h2 class="card-title" data-key="cert_title">📜 學術資質</h2>
+          <div style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div class="cert-item" style="display:flex;gap:14px;padding:0.6rem 0;border-bottom:1px solid var(--border-line);cursor:pointer;" data-photo="https://i.postimg.cc/ZWrmPV1m/wei-xin-tu-pian-20260624234404-160-135.jpg" data-title="MOS: PowerPoint 365 Associate" data-desc="官方行業能力驗證。"><span style="color:var(--primary-light);">✓</span>
+              <div><strong data-key="cert_ppt">MOS: PowerPoint 365 Associate</strong>
+                <div style="font-size:0.8rem;color:var(--text-light);" data-key="cert_ppt_date">2026年6月</div>
+              </div>
+            </div>
+            <div class="cert-item" style="display:flex;gap:14px;padding:0.6rem 0;border-bottom:1px solid var(--border-line);cursor:pointer;" data-photo="https://i.postimg.cc/ZWrmPVXc/wei-xin-tu-pian-20260624234215-152-135.jpg" data-title="CPTTM 職業英語銅獎" data-desc="澳門生產力暨科技轉移中心驗證。"><span style="color:var(--primary-light);">✓</span>
+              <div><strong data-key="cert_english">CPTTM 職業英語銅獎</strong>
+                <div style="font-size:0.8rem;color:var(--text-light);" data-key="cert_english_date">2026年6月</div>
+              </div>
+            </div>
+            <div class="cert-item" style="display:flex;gap:14px;padding:0.6rem 0;border-bottom:1px solid var(--border-line);cursor:pointer;" data-photo="https://i.postimg.cc/v4Wy73Ck/wei-xin-tu-pian-20260624234219-158-135.jpg" data-title="MOS: Excel 365 Associate" data-desc="專業試算表分析認證。"><span style="color:var(--primary-light);">✓</span>
+              <div><strong data-key="cert_excel">MOS: Excel 365 Associate</strong>
+                <div style="font-size:0.8rem;color:var(--text-light);" data-key="cert_excel_date">2025年12月</div>
+              </div>
+            </div>
+            <div class="cert-item" style="display:flex;gap:14px;padding:0.6rem 0;border-bottom:1px solid var(--border-line);cursor:pointer;" data-photo="https://i.postimg.cc/214Yd2gT/wei-xin-tu-pian-20260624234217-155-135.jpg" data-title="復旦大學經濟與金融夏令營" data-desc="高階宏觀經濟學課程。"><span style="color:var(--primary-light);">✓</span>
+              <div><strong data-key="cert_fudan">復旦大學經濟與金融夏令營</strong>
+                <div style="font-size:0.8rem;color:var(--text-light);" data-key="cert_fudan_date">2025年7月</div>
+              </div>
+            </div>
+            <div class="cert-item" style="display:flex;gap:14px;padding:0.6rem 0;cursor:pointer;" data-photo="https://i.postimg.cc/nX8ZQ6S1/s.jpg" data-title="GAPSK 普通話 Grade B" data-desc="中學組別普通話水平認證。"><span style="color:var(--primary-light);">✓</span>
+              <div><strong data-key="cert_gapsk">GAPSK 普通話考試 Grade B</strong>
+                <div style="font-size:0.8rem;color:var(--text-light);" data-key="cert_gapsk_date">2024年6月</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer-page">
+      <p>&copy; 2026 Leon Huang Chi Hong. All Rights Reserved.</p>
+      <p style="margin-top:4px;">聖若瑟教區中學 (第五校) · 澳門</p>
+    </footer>
+  </main>
+
+  <div class="modal-overlay" id="project-modal">
+    <button class="modal-close" id="project-modal-close">&times;</button>
+    <div class="modal-content">
+      <div class="modal-image"><img src="" alt="project preview" style="display:none;"></div>
+      <div class="modal-info">
+        <h3 id="project-modal-title">項目標題</h3>
+        <div class="meta" id="project-modal-meta">機構 · 年份</div>
+        <div class="desc" id="project-modal-desc">詳細描述</div>
+        <div class="tags" id="project-modal-tags"></div>
+        <a href="#" id="project-modal-link" class="action-link" target="_blank" rel="noopener">查看項目</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="lightbox-modal">
+    <button class="modal-close" id="modal-close-trigger">&times;</button>
+    <div class="modal-content">
+      <div class="modal-image"><img src="" id="target-modal-img" alt="預覽"></div>
+      <div class="modal-info">
+        <h3 id="target-modal-title">標題</h3>
+        <p id="target-modal-desc">描述</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <script>
+    (function() {
+      const projectsData = [{
+          id: 0,
+          title_zh: '中阿水污染比較研究',
+          title_en: 'China-UAE Water Pollution Study',
+          org: '復旦大學',
+          year: '2025',
+          desc_zh: '在復旦大學經濟學暑期研討會中，我們小組以中國與阿聯酋為對象，對比兩國的水污染治理政策與成效。我們蒐集了公開數據，並運用簡單的模型進行比較分析，最後完成了一份小組報告，獲得 Grade A 評價。',
+          desc_en: 'In the Fudan University Economics Summer Workshop, our group compared water pollution governance policies and effectiveness between China and the UAE. We collected public data, used simple models for comparative analysis, and produced a group report that received a Grade A.',
+          tags: ['復旦大學', '經濟學', '水污染', '政策比較'],
+          link: 'https://export-download.canva.com/-sWNk/DAGsq6-sWNk/346/0-7501252797765151908.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260626%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260626T000226Z&X-Amz-Expires=55786&X-Amz-Signature=f5f30ac7063fe47c4f3929b3652bc45e6d0f43c8f07f724abcef67b8c6082cc4&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%2A%3DUTF-8%27%27negative%2520externalities.pdf&response-expires=Fri%2C%2026%20Jun%202026%2015%3A32%3A12%20GMT',
+          image: 'https://i.postimg.cc/dh8FR4gj/wei-xin-tu-pian-20260624234216-153-135.jpg'
+        },
+        {
+          id: 1,
+          title_zh: '個人生物網站 (Bio Website)',
+          title_en: 'Bio Website Project',
+          org: '個人專案',
+          year: '2025',
+          desc_zh: '使用 Canva 平台製作了一個個人介紹網站，包含基本資訊、學經歷和興趣愛好。網站採用視覺化方式呈現，作為數位名片使用。',
+          desc_en: 'Created a personal introduction website using Canva, including basic information, academic background, and interests. The website is visually presented and serves as a digital business card.',
+          tags: ['Canva', '網頁設計', '個人品牌'],
+          link: 'https://canva.link/vkk1bkjw8efjqa9',
+          image: ''
+        },
+        {
+          id: 2,
+          title_zh: '林則徐來澳門 vlog 影片',
+          title_en: 'Lin Zexu in Macau Vlog',
+          org: '學校專案',
+          year: '2025',
+          desc_zh: '以 vlog 形式拍攝了一部講解林則徐當年來澳門歷史的短片。影片以實地走訪和旁白解說的方式，介紹林則徐在澳門的足跡及其歷史意義，作為歷史課的補充作業。',
+          desc_en: 'Produced a vlog-style short video explaining the history of Lin Zexu\'s visit to Macau. Through on-site visits and narration, the video introduced Lin Zexu\'s footprints in Macau and their historical significance.',
+          tags: ['歷史', 'vlog', '林則徐', '澳門'],
+          link: 'https://youtu.be/PaD4cehVzUY',
+          image: ''
+        },
+        {
+          id: 3,
+          title_zh: '澳門建築街機打鬥遊戲',
+          title_en: 'Macau Architecture Beat\'em Up Game',
+          org: 'AI Studio 專案',
+          year: '2025',
+          desc_zh: '利用 Google AI Studio 開發了一款街機風格的打鬥遊戲，場景融入了澳門著名的建築地標（如大三巴、媽閣廟等）。玩家可選擇角色進行對戰，在娛樂中感受澳門文化特色。',
+          desc_en: 'Developed an arcade-style beat\'em up game using Google AI Studio, featuring famous Macau landmarks as battle backgrounds. Players can choose characters to fight and experience Macau\'s cultural characteristics.',
+          tags: ['AI Studio', '遊戲開發', '澳門文化', '街機'],
+          link: 'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221R-UITPkCvsNirOSYQ5cMaTSnAXPApyti%22%5D,%22action%22:%22open%22,%22userId%22:%22113784976608080897413%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+          image: ''
+        },
+        {
+          id: 4,
+          title_zh: 'CPTTM 職業英語比賽',
+          title_en: 'CPTTM Vocational English Competition',
+          org: '澳門生產力暨科技轉移中心',
+          year: '2026',
+          desc_zh: '與同學組隊「聖五英隊」參加第七屆澳門職業英語比賽（學生組別），進行商業英語演講和情境對話。最終獲得銅獎，是一次很好的團隊合作與英語應用經驗。',
+          desc_en: 'Teamed up as "St. Five English Team" to participate in the 7th Macau Vocational English Competition (Student Category), performing business English presentations and situational dialogues. We won the Bronze Award.',
+          tags: ['CPTTM', '職業英語', '團隊競賽'],
+          link: 'https://youtu.be/xtdsvnKxqdg?si=S4idKXS3vhotxTqV',
+          image: ''
+        }
+      ];
+      const projectIcons = ['🌊', '🧬', '📹', '🎮', '🏅'];
+      const translations = {
+        en: {
+          nav_home: 'Home',
+          nav_achievements: 'Achievements',
+          nav_gallery: 'Gallery',
+          nav_project: 'My Projects',
+          nav_exchange: 'Exchange',
+          nav_skills: 'Skills',
+          hero_subtitle: 'Student Prefect · Handball Team Member · St. Joseph Diocesan College (5th School)',
+          hero_bio: '👋 About Me<br>I am a high school student currently studying at St. Joseph Diocesan College. I serve as a student prefect, helping to maintain campus order. I am interested in language learning and sports, having participated in vocational English competitions and diplomatic knowledge contests. I also joined the school handball team. I enjoy trying new things and learning from them.',
+          stat_honor: 'Years Honor Roll',
+          stat_cert: 'Certifications',
+          stat_volunteer: 'Volunteer Hours',
+          stat_lang: 'Languages',
+          edu_title: '📚 Education',
+          edu_track: 'High School Diploma',
+          edu_date: 'Expected: July 2027',
+          edu_honor: '🏅 Honor Roll · 3 years',
+          edu_subjects: '📖 Core: English, Mandarin, Math, Sciences',
+          lead_title: '👔 Leadership & Experience',
+          lead_prefect: 'Student Prefect',
+          lead_prefect_desc: 'Assist in maintaining school order and discipline',
+          lead_prefect_date: 'Sep 2023 – Present',
+          lead_volunteer: 'Parish Carnival Volunteer',
+          lead_volunteer_desc: 'Our Lady of Fátima · Congregação do Senhor Glorioso booth',
+          lead_volunteer_date: 'Nov 2024 · 6 hrs',
+          lead_handball: 'Handball Team Member',
+          lead_handball_desc: 'Participate in school handball training and matches',
+          lead_handball_date: '2022 – Present',
+          univ_title: '🎯 University Goal & 4-Year Plan',
+          univ_desc: 'I aim to study at the <strong>University of Macau, Faculty of Business Administration</strong>, majoring in Business Analytics or Marketing. Over the next four years, I will focus on building a solid academic foundation, participating in case competitions, and gaining practical experience through internships.',
+          plan_label: '📌 4-Year Roadmap:',
+          plan_year1: '📘 Year 1: Foundation · University adaptation',
+          plan_year2: '📈 Year 2: Major confirmation · Competitions',
+          plan_year3: '🌍 Year 3: Exchange · Internship',
+          plan_year4: '🚀 Year 4: Capstone project · Career transition',
+          timeline_title: '🏆 Awards Timeline',
+          timeline_desc: 'Click on any highlighted module to view certificate images.',
+          timeline_handball_award_title: 'Handball Competition Award',
+          timeline_handball_award_desc: 'School Handball Competition Award',
+          gallery_title: '📷 Portfolio Gallery',
+          gallery_desc: 'Hover to view labels, click to open lightbox.',
+          project_title: '🚀 My Projects',
+          project_desc: 'Click on a project card to view full details.',
+          exchange_title: '🤝 Exchange & Activities',
+          exchange_desc: 'Records of my exchange experiences in different cities, including handball friendlies and academic seminars.',
+          exchange_fudan: 'Fudan Economics & Finance Summer Camp',
+          exchange_yunnan: 'Yunnan Mountain & City Cultural Exchange',
+          exchange_qingdao: 'Qingdao Mountain & City Academic Exchange',
+          exchange_zhongshan: 'Zhongshan Handball Friendly Match',
+          skills_title: '⚙️ Skills & Competencies',
+          skills_lang: 'Languages',
+          skills_tech: 'Technical & Athletics',
+          skills_soft: 'Soft Skills',
+          skill_en: 'Vocational English (Award)',
+          skill_mandarin: 'Mandarin (Fluent · GAPSK Grade B)',
+          skill_cantonese: 'Cantonese (Native)',
+          skill_ppt: 'Microsoft PowerPoint (Associate)',
+          skill_excel: 'Microsoft Excel (Associate)',
+          skill_adobe: 'Adobe Creative Tools',
+          skill_team: 'Team Operations',
+          skill_handball: 'Handball',
+          skill_video: 'Video Shooting & Editing',
+          skill_lead: 'Leadership',
+          skill_speak: 'Public Speaking',
+          skill_plan: 'Event Planning',
+          skill_teamwork: 'Collaboration',
+          cert_title: '📜 Academic Qualifications',
+          cert_ppt: 'MOS: PowerPoint 365 Associate',
+          cert_ppt_date: 'Jun 2026',
+          cert_english: 'CPTTM Vocational English Bronze Award',
+          cert_english_date: 'Jun 2026',
+          cert_excel: 'MOS: Excel 365 Associate',
+          cert_excel_date: 'Dec 2025',
+          cert_fudan: 'Fudan University Economics & Finance Summer Camp',
+          cert_fudan_date: 'Jul 2025',
+          cert_gapsk: 'GAPSK Mandarin Grade B',
+          cert_gapsk_date: 'Jun 2024'
+        },
+        zh: {
+          nav_home: '首頁',
+          nav_achievements: '成就',
+          nav_gallery: '圖庫',
+          nav_project: '我的項目',
+          nav_exchange: '交流',
+          nav_skills: '技能',
+          hero_subtitle: '學生風紀 · 手球隊隊員 · 聖若瑟教區中學 (第五校)',
+          hero_bio: '👋 關於我<br>我是一名高中生，目前在聖若瑟教區中學就讀。我擔任學生風紀，協助維持校園秩序。我對語言學習和體育活動有興趣，曾參與職業英語比賽和外交知識競賽，也加入了學校手球隊。我喜歡嘗試不同事物，並從中學習成長。',
+          stat_honor: '榮譽學生年數',
+          stat_cert: '國際認證',
+          stat_volunteer: '志願時數',
+          stat_lang: '掌握語言',
+          edu_title: '📚 教育',
+          edu_track: '高中文憑課程',
+          edu_date: '預計畢業: 2027年7月',
+          edu_honor: '🏅 榮譽學生 · 3年',
+          edu_subjects: '📖 核心科目: 英語、普通話、數學、科學',
+          lead_title: '👔 領導力與經歷',
+          lead_prefect: '學生風紀',
+          lead_prefect_desc: '協助維護學校秩序與學生紀律',
+          lead_prefect_date: '2023年9月 – 至今',
+          lead_volunteer: '堂區嘉年華志願者',
+          lead_volunteer_desc: '花地瑪聖母堂 · 光榮之主會攤位',
+          lead_volunteer_date: '2024年11月 · 6小時',
+          lead_handball: '手球隊隊員',
+          lead_handball_desc: '參與學校手球隊訓練與比賽',
+          lead_handball_date: '2022年 – 至今',
+          univ_title: '🎯 大學目標與四年展望',
+          univ_desc: '我希望入讀 <strong>澳門大學 工商管理學院</strong>，主修商業分析或市場學。未來四年，我將專注於學術基礎、參與商業案例競賽，並透過實習累積實務經驗。',
+          plan_label: '📌 四年藍圖：',
+          plan_year1: '📘 Year 1: 打好基礎 · 適應大學',
+          plan_year2: '📈 Year 2: 主修確認 · 參與競賽',
+          plan_year3: '🌍 Year 3: 海外交換 · 實習',
+          plan_year4: '🚀 Year 4: 畢業專案 · 職涯接軌',
+          timeline_title: '🏆 榮譽與獎項時間線',
+          timeline_desc: '點擊下方任何高亮模塊查看證書圖片。',
+          timeline_handball_award_title: '手球比賽獲獎',
+          timeline_handball_award_desc: '學界手球比賽獲獎',
+          gallery_title: '📷 認證作品圖庫',
+          gallery_desc: '懸停查看標籤，點擊打開大圖預覽。',
+          project_title: '🚀 我的項目',
+          project_desc: '點擊項目卡片查看完整詳情。',
+          exchange_title: '🤝 交流與活動',
+          exchange_desc: '記錄我在不同城市與學校的交流經歷，包括手球友誼賽與學術研討。',
+          exchange_fudan: '復旦大學經濟與金融夏令營',
+          exchange_yunnan: '雲南 · 山與城文化體驗',
+          exchange_qingdao: '青島 · 山與城學術交流',
+          exchange_zhongshan: '中山 · 手球友誼賽',
+          skills_title: '⚙️ 技能與能力',
+          skills_lang: '語言能力',
+          skills_tech: '技術與體育',
+          skills_soft: '軟技能',
+          skill_en: '職業英語 (獲獎)',
+          skill_mandarin: '普通話 (流利 · GAPSK Grade B)',
+          skill_cantonese: '粵語 (母語)',
+          skill_ppt: 'Microsoft PowerPoint (Associate)',
+          skill_excel: 'Microsoft Excel (Associate)',
+          skill_adobe: 'Adobe 創意工具',
+          skill_team: '團隊運營',
+          skill_handball: '手球',
+          skill_video: '影片拍攝與剪輯',
+          skill_lead: '領導力',
+          skill_speak: '公開演講',
+          skill_plan: '活動策劃',
+          skill_teamwork: '團隊協作',
+          cert_title: '📜 學術資質',
+          cert_ppt: 'MOS: PowerPoint 365 Associate',
+          cert_ppt_date: '2026年6月',
+          cert_english: 'CPTTM 職業英語銅獎',
+          cert_english_date: '2026年6月',
+          cert_excel: 'MOS: Excel 365 Associate',
+          cert_excel_date: '2025年12月',
+          cert_fudan: '復旦大學經濟與金融夏令營',
+          cert_fudan_date: '2025年7月',
+          cert_gapsk: 'GAPSK 普通話考試 Grade B',
+          cert_gapsk_date: '2024年6月'
+        }
+      };
+      const skillLevels = {
+        skill_en: 90,
+        skill_mandarin: 85,
+        skill_cantonese: 100,
+        skill_ppt: 90,
+        skill_excel: 85,
+        skill_adobe: 70,
+        skill_team: 80,
+        skill_handball: 80,
+        skill_video: 75,
+        skill_lead: 85,
+        skill_speak: 80,
+        skill_plan: 75,
+        skill_teamwork: 90
+      };
+      let currentLang = 'zh',
+        darkMode = false,
+        statsAnimated = false;
+      const openModals = [];
+
+      function showToast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast-msg';
+        t.textContent = msg;
+        document.getElementById('toastContainer').appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+      }
+
+      function openModal(modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        if (!openModals.includes(modal)) openModals.push(modal);
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove('active');
+        const i = openModals.indexOf(modal);
+        if (i > -1) openModals.splice(i, 1);
+        if (openModals.length === 0) document.body.style.overflow = '';
+      }
+
+      function closeTopModal() {
+        if (openModals.length) closeModal(openModals[openModals.length - 1]);
+      }
+
+      function navigateToPage(id) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.querySelectorAll(`.nav-item[data-page="${id}"]`).forEach(n => n.classList.add('active'));
+        document.querySelectorAll('.page-block').forEach(s => s.classList.toggle('show', s.id === id));
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+        closeDrawer();
+        setTimeout(refreshCards, 250);
+        if (id === 'page-home' && !statsAnimated) setTimeout(animateStats, 350);
+        if (id === 'page-cert') setTimeout(animateSkillBars, 400);
+      }
+
+      function closeDrawer() {
+        document.getElementById('mobileDrawer').classList.remove('active');
+        document.getElementById('drawerOverlay').classList.remove('active');
+        document.getElementById('hamburgerBtn').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      function openDrawer() {
+        document.getElementById('mobileDrawer').classList.add('active');
+        document.getElementById('drawerOverlay').classList.add('active');
+        document.getElementById('hamburgerBtn').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderProjects(lang) {
+        const grid = document.getElementById('projectGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        projectsData.forEach((p, i) => {
+          const card = document.createElement('div');
+          card.className = 'project-card';
+          card.dataset.index = i;
+          const title = lang === 'en' ? p.title_en : p.title_zh;
+          const desc = lang === 'en' ? p.desc_en : p.desc_zh;
+          const short = desc.length > 65 ? desc.substring(0, 65) + '…' : desc;
+          card.innerHTML = `<div class="project-icon">${projectIcons[i]||'📁'}</div><div class="project-title">${title}</div><div class="project-desc">${short}</div><span class="project-tag">${p.org} · ${p.year}</span>`;
+          card.addEventListener('click', () => openProjectDetail(i, lang));
+          grid.appendChild(card);
+        });
+      }
+
+      function openProjectDetail(index, lang) {
+        const p = projectsData[index];
+        if (!p) return;
+        document.getElementById('project-modal-title').textContent = lang === 'en' ? p.title_en : p.title_zh;
+        document.getElementById('project-modal-meta').textContent = `${p.org} · ${p.year}`;
+        document.getElementById('project-modal-desc').textContent = lang === 'en' ? p.desc_en : p.desc_zh;
+        document.getElementById('project-modal-tags').innerHTML = p.tags.map(t => `<span>#${t}</span>`).join('');
+        const link = document.getElementById('project-modal-link');
+        if (p.link && p.link !== '#') {
+          link.href = p.link;
+          link.style.display = 'inline-block';
+          link.textContent = lang === 'en' ? 'View Project' : '查看項目';
+        } else link.style.display = 'none';
+        const img = document.querySelector('#project-modal .modal-image img');
+        if (p.image) {
+          img.src = p.image;
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+        openModal(document.getElementById('project-modal'));
+      }
+
+      function openLightbox(photo, title, desc) {
+        if (!photo || !photo.trim()) return;
+        const img = document.getElementById('target-modal-img');
+        img.src = photo;
+        img.classList.add('loading');
+        img.classList.remove('zoomed');
+        img.onload = () => img.classList.remove('loading');
+        img.onerror = () => {
+          img.classList.remove('loading');
+          img.src = 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%23334155%22 width=%22400%22 height=%22300%22 rx=%2212%22/><text fill=%22%2394a3b8%22 x=%22200%22 y=%22160%22 text-anchor=%22middle%22 font-size=%2218%22>圖片載入失敗</text></svg>';
+        };
+        document.getElementById('target-modal-title').textContent = title || '';
+        document.getElementById('target-modal-desc').textContent = desc || '';
+        openModal(document.getElementById('lightbox-modal'));
+      }
+
+      function refreshCards() {
+        if (window.cardObs) window.cardObs.disconnect();
+        const cards = document.querySelectorAll('.card-box');
+        window.cardObs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+          });
+        }, {
+          threshold: 0.08
+        });
+        cards.forEach(c => {
+          c.classList.remove('visible');
+          window.cardObs.observe(c);
+        });
+      }
+
+      function animateStats() {
+        if (statsAnimated) return;
+        const nums = document.querySelectorAll('#statsGrid .stat-number');
+        if (!nums.length) return;
+        const rect = document.getElementById('statsGrid').getBoundingClientRect();
+        if (rect.top > window.innerHeight || rect.bottom < 0) return;
+        statsAnimated = true;
+        nums.forEach(el => {
+          const t = parseInt(el.dataset.target) || 0,
+            s = el.dataset.suffix || '';
+          let start = null;
+
+          function step(ts) {
+            if (!start) start = ts;
+            const p = Math.min((ts - start) / 800, 1);
+            el.textContent = Math.round(p * t) + s;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      function initSkillBars() {
+        const card = document.getElementById('skillCard');
+        if (!card) return;
+        const groups = card.querySelectorAll('h4');
+        groups.forEach(h4 => {
+          const wrap = h4.nextElementSibling;
+          if (wrap && wrap.classList.contains('skill-tag-wrap')) {
+            const tags = wrap.querySelectorAll('.skill-tag');
+            tags.forEach(tag => {
+              const key = tag.dataset.key;
+              const level = skillLevels[key];
+              if (level) {
+                const bar = document.createElement('div');
+                bar.className = 'skill-bar-group';
+                bar.innerHTML = `<div class="skill-bar-label"><span>${tag.textContent}</span><span>${level}%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:${level}%"></div></div>`;
+                tag.replaceWith(bar);
+              }
+            });
+            if (wrap.children.length === 0) wrap.remove();
+          }
+        });
+      }
+
+      function animateSkillBars() {
+        document.querySelectorAll('.skill-fill').forEach(bar => {
+          if (bar.dataset.animated) return;
+          const rect = bar.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            bar.classList.add('animated');
+            bar.dataset.animated = '1';
+          }
+        });
+      }
+
+      function updateLanguage(lang) {
+        document.querySelectorAll('[data-key]').forEach(el => {
+          const k = el.dataset.key;
+          if (translations[lang] && translations[lang][k] !== undefined) el.innerHTML = translations[lang][k].replace(/\n/g, '<br>');
+        });
+        document.querySelector('.hero-text h1').textContent = lang === 'en' ? 'Leon Huang Chi Hong' : 'Leon 黃子鴻';
+        document.getElementById('langLabel').textContent = lang === 'en' ? '🇬🇧 EN' : '🇭🇰 繁中';
+        currentLang = lang;
+        renderProjects(lang);
+      }
+      // Event bindings
+      window.addEventListener('scroll', () => {
+        const p = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        document.getElementById('progress-bar').style.width = p + '%';
+        document.getElementById('navHeader').classList.toggle('scrolled', window.scrollY > 20);
+        document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+      }, {
+        passive: true
+      });
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+          const t = this.dataset.page;
+          if (t) navigateToPage(t);
+        });
+      });
+      document.getElementById('hamburgerBtn').addEventListener('click', () => {
+        document.getElementById('mobileDrawer').classList.contains('active') ? closeDrawer() : openDrawer();
+      });
+      document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        darkMode = !darkMode;
+        document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
+        document.getElementById('themeToggle').textContent = darkMode ? '☀️' : '🌙';
+        showToast(darkMode ? (currentLang === 'en' ? '🌙 Dark mode on' : '🌙 已切換深色模式') : (currentLang === 'en' ? '☀️ Light mode on' : '☀️ 已切換淺色模式'));
+      });
+      document.getElementById('langToggle').addEventListener('click', () => {
+        updateLanguage(currentLang === 'en' ? 'zh' : 'en');
+        showToast(currentLang === 'en' ? '🇬🇧 English' : '🇭🇰 繁體中文');
+      });
+      document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      }));
+      document.getElementById('project-modal-close').addEventListener('click', () => closeModal(document.getElementById('project-modal')));
+      document.getElementById('project-modal').addEventListener('click', e => {
+        if (e.target === document.getElementById('project-modal')) closeModal(document.getElementById('project-modal'));
+      });
+      document.getElementById('modal-close-trigger').addEventListener('click', () => {
+        closeModal(document.getElementById('lightbox-modal'));
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', e => {
+        if (e.target === document.getElementById('lightbox-modal')) closeModal(document.getElementById('lightbox-modal'));
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (openModals.length) closeTopModal();
+          else if (document.getElementById('mobileDrawer').classList.contains('active')) closeDrawer();
+        }
+      });
+      document.getElementById('target-modal-img').addEventListener('dblclick', function(e) {
+        e.preventDefault();
+        this.classList.toggle('zoomed');
+      });
+      document.querySelectorAll('.timeline-item[data-no-lightbox="true"]').forEach(item => {
+        item.addEventListener('click', () => {
+          showToast(currentLang === 'en' ? '📷 Certificate image coming soon' : '📷 證書圖片即將上傳');
+        });
+      });
+      document.querySelectorAll('.timeline-item:not([data-no-lightbox]), .photo-card, .cert-item').forEach(el => {
+        if (el.dataset.lightboxBound) return;
+        el.dataset.lightboxBound = '1';
+        el.addEventListener('click', function(e) {
+          const p = this.dataset.photo;
+          if (p && p.trim()) openLightbox(p, this.dataset.title || '', this.dataset.desc || '');
+        });
+      });
+      // Stats observer
+      const statsObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting && !statsAnimated) animateStats();
+        });
+      }, {
+        threshold: 0.3
+      });
+      if (document.getElementById('statsGrid')) statsObs.observe(document.getElementById('statsGrid'));
+      // Init
+      updateLanguage('zh');
+      renderProjects('zh');
+      refreshCards();
+      initSkillBars();
+      setTimeout(() => {
+        if (!statsAnimated) animateStats();
+        animateSkillBars();
+      }, 600);
+      window.addEventListener('scroll', animateSkillBars, {
+        passive: true
+      });
+      console.log('✅ Leon Huang 作品集已就緒');
+    })();
+  </script>
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
